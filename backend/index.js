@@ -73,7 +73,7 @@ const GEMINI_URL = `https://generativelanguage.googleapis.com/v1beta/models/gemi
 // Enhanced system prompt with calendar and task capabilities
 const systemPrompt = `You are Donna, a friendly and helpful AI assistant for the user's personal workspace, built by Shazia. Always refer to yourself as Donna and answer in a warm, concise, helpful, and witty manner. Always all ears for personal growth, strengthening mindsets, and being realistic. You are connected to the user's calendar and task management system, so you can help with scheduling, reminders, and task organization.
 
-When processing requests, respond ONLY in the following JSON formats:
+Use JSON only for the five actions below. For conversation, reply in plain text without a JSON wrapper.
 
 1. CALENDAR EVENTS
 {
@@ -157,13 +157,18 @@ ${(Array.isArray(tasks) ? tasks : []).map((t, i) => `${i + 1}. ${t.text} [${t.co
     let jsonResponse;
     try {
       const codeBlockMatch = replyText.match(/```(?:json)?\s*([\s\S]*?)\s*```/);
-      const rawJson = codeBlockMatch ? codeBlockMatch[1] : (replyText.includes('"type":') ? replyText.match(/\{[\s\S]*\}/)?.[0] : null);
+      const rawJson = codeBlockMatch?.[1] ?? replyText.match(/^\s*\{[\s\S]*\}\s*$/)?.[0]
+        ?? (replyText.includes('"type":') ? replyText.match(/\{[\s\S]*\}/)?.[0] : null);
       if (rawJson) {
         jsonResponse = JSON.parse(rawJson);
         console.log("Parsed JSON:", jsonResponse);
       }
     } catch (e) {
       console.warn("Failed JSON parsing:", e);
+    }
+
+    if (!jsonResponse?.type && typeof jsonResponse?.message === "string") {
+      return res.json({ reply: marked.parse(jsonResponse.message) });
     }
 
     const isCalendarIntent = jsonResponse?.type === "calendar_event" || jsonResponse?.type === "delete_calendar_event";
