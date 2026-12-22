@@ -42,7 +42,7 @@ Donna/
 | `REDIRECT_URI` | `auth.js` | OAuth callback (`/auth/callback`) |
 | `FRONTEND_URL` | `index.js` | CORS origin, post-auth redirect |
 
-Constants: `port = 3000`, `TOKEN_PATH = './token.json'`, model `gemini-2.0-flash` (v1beta `generateContent`), `timeZone = "Asia/Kolkata"`.
+Constants: `port = 3000`, `TOKEN_PATH = './token.json'`, model `gemini-3.5-flash-lite` (v1beta `generateContent`), `timeZone = "Asia/Kolkata"`.
 
 Middleware: `cors({ origin: FRONTEND_URL, methods: [POST, GET, DELETE], credentials: true })`, `bodyParser.json()`.
 

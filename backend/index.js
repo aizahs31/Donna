@@ -68,7 +68,7 @@ const chatLimiter = rateLimit({
 
 
 const GEMINI_API_KEY = process.env.GEMINI_API_KEY;
-const GEMINI_URL = `https://generativelanguage.googleapis.com/v1beta/models/gemini-2.0-flash:generateContent?key=${GEMINI_API_KEY}`;
+const GEMINI_URL = `https://generativelanguage.googleapis.com/v1beta/models/gemini-3.5-flash-lite:generateContent?key=${GEMINI_API_KEY}`;
 
 // Enhanced system prompt with calendar and task capabilities
 const systemPrompt = `You are Donna, a friendly and helpful AI assistant for the user's personal workspace, built by Shazia. Always refer to yourself as Donna and answer in a warm, concise, helpful, and witty manner. Always all ears for personal growth, strengthening mindsets, and being realistic. You are connected to the user's calendar and task management system, so you can help with scheduling, reminders, and task organization.

@@ -80,7 +80,7 @@ This document describes Donna's major components, how they interact, where data 
 
 | Service | Use | Auth |
 |---|---|---|
-| Google Gemini 2.0 Flash (`generateContent`) | Intent parsing + conversation | API key (env) |
+| Google Gemini 3.5 Flash-Lite (`generateContent`) | Intent parsing + conversation | API key (env) |
 | Google OAuth 2.0 | User consent, scope `calendar` | Client ID / secret (env) |
 | Google Calendar API v3 | List, insert, update, delete events on `primary` | OAuth access/refresh token |
 | Spotify Embed | Music playback in iframe | None (public embed) |
@@ -177,7 +177,7 @@ No database. The backend is stateless except for `token.json`.
 | Framer Motion / GSAP | Landing and UI animations |
 | CSS Modules + CSS variables | Scoped styles, runtime theming via `body` class |
 | Express 5 | Minimal API layer |
-| Gemini 2.0 Flash | Low latency, low cost, good JSON compliance |
+| Gemini 3.5 Flash-Lite | Low latency, low cost, good JSON compliance |
 | `googleapis` | Official client, handles token refresh |
 | `localStorage` for tasks | Zero backend storage for MVP |
 

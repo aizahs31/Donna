@@ -344,7 +344,7 @@ export default function Landing() {
                     >
                       <div style={{...styles.featureIcon, fontSize: '1.9rem', marginBottom: '0.4rem'}}>🤖</div>
                       <h3 style={{...styles.featureTitle, fontSize: '1.12rem', margin: '0 0 0.4rem 0'}}>AI Chat Assistant</h3>
-                      <p style={{...styles.featureText, fontSize: '0.95rem'}}>Talk to Donna naturally to manage tasks and calendar events with Gemini 2.0 AI</p>
+                      <p style={{...styles.featureText, fontSize: '0.95rem'}}>Talk to Donna naturally to manage tasks and calendar events with Gemini AI</p>
                     </motion.div>
                     <motion.div
                       style={{ ...styles.featureCard, padding: '0.9rem', minWidth: 0, maxWidth: 230, height: 160, margin: "0 auto" }}
@@ -402,7 +402,7 @@ export default function Landing() {
                   >
                     <p style={styles.descriptionText}>
                       Donna is your intelligent AI productivity assistant that combines task management, calendar integration, and focus tools 
-                      in one clean interface. Powered by Gemini 2.0, Donna understands natural language and helps you stay organized 
+                      in one clean interface. Powered by Gemini, Donna understands natural language and helps you stay organized
                       with Google Calendar sync, smart task management, Pomodoro timers, and ambient music — all designed to boost your productivity.
                     </p>
                   </motion.div>
