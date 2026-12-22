@@ -60,7 +60,8 @@ export default function ShowSpotify() {
                 border: '2px var(--color-border-dark) solid',
                 height: '48px',
                 borderRadius: '10px',
-                padding: '0 16px',
+                padding: '0 6px',
+                flexGrow: showPlayer ? 1 : 0,
                 fontWeight: 600,
                 fontSize: '0.85rem',
                 cursor: 'pointer',
@@ -84,7 +85,7 @@ export default function ShowSpotify() {
     return (
         <div style={{
             width: '100%',
-            height: '152px',
+            height: '100%',
             display: 'flex',
             flexDirection: 'column',
             alignItems: 'center',
@@ -96,9 +97,8 @@ export default function ShowSpotify() {
                     display: 'flex',
                     flexDirection: 'row',
                     alignItems: 'center',
-                    gap: '32px',
+                    gap: '16px',
                     width: '100%',
-                    padding: '0 40px',
                     height: '100%'
                 }}>
                     <div style={{
@@ -122,7 +122,7 @@ export default function ShowSpotify() {
                     }}>
                         <p style={{
                             margin: 0,
-                            fontSize: '1.5rem',
+                            fontSize: 'clamp(1rem, 5cqi, 1.5rem)',
                             fontFamily: "'Playfair Display', serif",
                             color: 'var(--color-text-main)',
                             fontStyle: 'italic',
@@ -144,16 +144,15 @@ export default function ShowSpotify() {
                 <div style={{
                     display: 'flex',
                     flexDirection: 'row',
-                    alignItems: 'flex-start',
-                    gap: '20px',
+                    gap: '12px',
                     width: '100%',
                     height: '100%',
                 }}>
                     <div style={{
                         display: 'flex',
                         flexDirection: 'column',
-                        gap: '16px',
-                        width: '80px',
+                        gap: '12px',
+                        width: 'clamp(76px, 22%, 112px)',
                         flexShrink: 0,
                         justifyContent: 'center',
                         height: '100%',
@@ -169,10 +168,12 @@ export default function ShowSpotify() {
                         </SpotifyButton>
                     </div>
                     <iframe
+                        title="Spotify playlist"
                         style={{
                             borderRadius: '14px',
+                            minWidth: 0,
                             width: '100%',
-                            height: '152px',
+                            height: '100%',
                             border: 'none',
                             backgroundColor: 'var(--color-bg-overlay)',
                         }}

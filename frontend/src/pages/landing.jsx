@@ -284,16 +284,14 @@ export default function Landing() {
               minHeight: "100vh",
               width: "100%",
               overflow: "hidden",
-              paddingBottom: "200px"
+              padding: "5rem 0",
+              display: "flex",
+              alignItems: "center"
             }}
           >
             <motion.div
               ref={aboutSectionRef}
               style={{
-                position: "absolute",
-                top: "50%",
-                left: "50%",
-                transform: "translate(-50%, -50%)",
                 width: "100%",
                 display: "flex",
                 alignItems: "center",
@@ -327,18 +325,9 @@ export default function Landing() {
                   transition={{ duration: 0.8, delay: 0.4 }}
                   viewport={{ root: containerRef }}
                 >
-                  <div style={{
-                    ...styles.featureGrid,
-                    gap: '2.2rem', // increased gap for more spacing
-                    gridTemplateColumns: 'repeat(3, 1fr)',
-                    justifyItems: 'center',
-                    alignItems: 'center',
-                    margin: '0 auto',
-                    maxWidth: 900 // allow more space for the grid
-                  }}>
-                    {/* Cards: smaller, closer, centered */}
+                  <div style={styles.featureGrid}>
                     <motion.div
-                      style={{ ...styles.featureCard, padding: '0.9rem', minWidth: 0, maxWidth: 230, height: 160, margin: "0 auto" }}
+                      style={styles.featureCard}
                       whileHover={{ scale: 1.04, y: -2 }}
                       transition={{ type: "spring", stiffness: 300, damping: 20 }}
                     >
@@ -347,7 +336,7 @@ export default function Landing() {
                       <p style={{...styles.featureText, fontSize: '0.95rem'}}>Talk to Donna naturally to manage tasks and calendar events with Gemini AI</p>
                     </motion.div>
                     <motion.div
-                      style={{ ...styles.featureCard, padding: '0.9rem', minWidth: 0, maxWidth: 230, height: 160, margin: "0 auto" }}
+                      style={styles.featureCard}
                       whileHover={{ scale: 1.04, y: -2 }}
                       transition={{ type: "spring", stiffness: 300, damping: 20 }}
                     >
@@ -356,7 +345,7 @@ export default function Landing() {
                       <p style={{...styles.featureText, fontSize: '0.95rem'}}>Create, modify, and delete calendar events seamlessly with Google Calendar integration</p>
                     </motion.div>
                     <motion.div
-                      style={{ ...styles.featureCard, padding: '0.9rem', minWidth: 0, maxWidth: 230, height: 160, margin: "0 auto" }}
+                      style={styles.featureCard}
                       whileHover={{ scale: 1.04, y: -2 }}
                       transition={{ type: "spring", stiffness: 300, damping: 20 }}
                     >
@@ -365,7 +354,7 @@ export default function Landing() {
                       <p style={{...styles.featureText, fontSize: '0.95rem'}}>Voice and drag-and-drop task control with persistent storage across sessions</p>
                     </motion.div>
                     <motion.div
-                      style={{ ...styles.featureCard, padding: '0.9rem', minWidth: 0, maxWidth: 230, height: 160, margin: "0 auto" }}
+                      style={styles.featureCard}
                       whileHover={{ scale: 1.04, y: -2 }}
                       transition={{ type: "spring", stiffness: 300, damping: 20 }}
                     >
@@ -374,7 +363,7 @@ export default function Landing() {
                       <p style={{...styles.featureText, fontSize: '0.95rem'}}>Built-in Pomodoro timer with break suggestions and daily productivity summaries</p>
                     </motion.div>
                     <motion.div
-                      style={{ ...styles.featureCard, padding: '0.9rem', minWidth: 0, maxWidth: 230, height: 160, margin: "0 auto" }}
+                      style={styles.featureCard}
                       whileHover={{ scale: 1.04, y: -2 }}
                       transition={{ type: "spring", stiffness: 300, damping: 20 }}
                     >
@@ -383,7 +372,7 @@ export default function Landing() {
                       <p style={{...styles.featureText, fontSize: '0.95rem'}}>Optional Spotify music integration for the perfect study atmosphere</p>
                     </motion.div>
                     <motion.div
-                      style={{ ...styles.featureCard, padding: '0.9rem', minWidth: 0, maxWidth: 230, height: 160, margin: "0 auto" }}
+                      style={styles.featureCard}
                       whileHover={{ scale: 1.04, y: -2 }}
                       transition={{ type: "spring", stiffness: 300, damping: 20 }}
                     >
@@ -694,7 +683,7 @@ const styles = {
   aboutContainer: {
     maxWidth: '1200px',
     width: '100%',
-    padding: '0 2rem',
+    minWidth: 0,
     textAlign: 'center',
   },
   aboutHeader: {
@@ -715,7 +704,8 @@ const styles = {
   },
   featureGrid: {
     display: 'grid',
-    gridTemplateColumns: 'repeat(3, 1fr)',
+    width: '100%',
+    gridTemplateColumns: 'repeat(auto-fit, minmax(min(100%, 220px), 1fr))',
     gap: '2.2rem', // increased gap for more spacing
     marginBottom: '2rem',
     justifyItems: 'center',
@@ -728,13 +718,13 @@ const styles = {
     backdropFilter: 'blur(10px)',
     border: '1px solid var(--color-border-light, rgba(255, 255, 255, 0.2))',
     borderRadius: '20px',
-    padding: '1.1rem', // more padding for airiness
+    padding: '0.9rem',
     textAlign: 'center',
     transition: 'all 0.3s cubic-bezier(0.4, 0, 0.2, 1)',
     cursor: 'pointer',
     minWidth: 0,
     maxWidth: 230,
-    height: 160,
+    minHeight: 160,
     margin: "0 auto"
   },
   featureIcon: {
